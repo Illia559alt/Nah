@@ -12,7 +12,9 @@ jobs:
             curl -fL "https://ambientcg.com/get?file=${t}_1K-JPG.zip" -o $t.zip && unzip -oj $t.zip '*_Color.jpg' '*_NormalGL.jpg' -d Assets || echo "::warning::$t not downloaded"
           done
       - run: brew install xcodegen && xcodegen
-      - run: xcodebuild -project MiniFPS.xcodeproj -target MiniFPS -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/out" build
+      - name: Build
+        run: |
+          xcodebuild -project MiniFPS.xcodeproj -target MiniFPS -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/out" build > log.txt 2>&1 || { grep -A3 "error:" log.txt | head -40; exit 1; }
       - run: mkdir Payload && cp -R out/Release-iphoneos/MiniFPS.app Payload/ && zip -r MiniFPS-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
