@@ -1,0 +1,20 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o MiniFPS.zip
+      - name: Textures
+        run: |
+          for t in Ground054 Plaster001; do
+            curl -fL "https://ambientcg.com/get?file=${t}_1K-JPG.zip" -o $t.zip && unzip -oj $t.zip '*_Color.jpg' '*_NormalGL.jpg' -d Assets || echo "::warning::$t not downloaded"
+          done
+      - run: brew install xcodegen && xcodegen
+      - run: xcodebuild -project MiniFPS.xcodeproj -target MiniFPS -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/out" build
+      - run: mkdir Payload && cp -R out/Release-iphoneos/MiniFPS.app Payload/ && zip -r MiniFPS-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiniFPS-unsigned-ipa
+          path: MiniFPS-unsigned.ipa
