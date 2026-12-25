@@ -1,0 +1,18 @@
+name: MiniFPS
+options: {deploymentTarget: {iOS: "15.0"}}
+targets:
+  MiniFPS:
+    type: application
+    platform: iOS
+    sources: [Sources, Assets]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MiniFPS
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        CURRENT_PROJECT_VERSION: 2
+        MARKETING_VERSION: "2.0"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
